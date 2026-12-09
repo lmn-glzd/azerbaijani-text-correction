@@ -12,6 +12,7 @@
 #   HF_NAMESPACE=your-hf-username ./scripts/evaluate_finetuned.sh
 #   ONLY='^gemma4/26B\|.*\|default$' ./scripts/evaluate_finetuned.sh   # only runs matching a regex
 # (job lines look like gemma4/26B|Gemma4-26B|2|asr|default)
+#   DATA_DIR=/path/to/pairs ./scripts/evaluate_finetuned.sh  # test sets outside data/pairs
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -86,6 +87,7 @@ run_one() {  # job devices port
   if CUDA_VISIBLE_DEVICES=${DEVICES} python -m evaluator \
        "model=${MODEL}" \
        "dataset=${DATASET}/test" \
+       ${DATA_DIR:+"dataset.path=${DATA_DIR}/${DATASET}/test.jsonl"} \
        "model.path=${REPO}" \
        model.limit=-1 \
        model.seq_length_for_slot=1024 \
