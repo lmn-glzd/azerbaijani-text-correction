@@ -10,6 +10,8 @@
 #
 #   ./scripts/evaluate_finetuned.sh
 #   HF_NAMESPACE=your-hf-username ./scripts/evaluate_finetuned.sh
+#   ONLY='^gemma4/26B\|.*\|default$' ./scripts/evaluate_finetuned.sh   # only runs matching a regex
+# (job lines look like gemma4/26B|Gemma4-26B|2|asr|default)
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -101,8 +103,8 @@ run_one() {  # job devices port
   fi
 }
 
-mapfile -t SINGLE < <(jobs_list | awk -F'|' '$3==1')
-mapfile -t DOUBLE < <(jobs_list | awk -F'|' '$3==2')
+mapfile -t SINGLE < <(jobs_list | grep -E "${ONLY:-.}" | awk -F'|' '$3==1')
+mapfile -t DOUBLE < <(jobs_list | grep -E "${ONLY:-.}" | awk -F'|' '$3==2')
 
 # Two workers share the single-GPU jobs: even ones on GPU 0, odd ones on GPU 1.
 worker() {  # gpu port parity
