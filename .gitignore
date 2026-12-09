@@ -1,0 +1,28 @@
+# Data and model outputs are never committed
+data/pairs/
+runs/
+logs/
+checkpoints/
+outputs/
+multirun/
+wandb/
+unsloth_compiled_cache/
+results/figures/
+*.safetensors
+*.bin
+*.pt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Secrets and local settings
+.env
+.env.*
+.vscode/
+.idea/

@@ -1,0 +1,5 @@
+name: facebook-val
+path: data/pairs/facebook/validation.jsonl
+
+user_field:      "input"
+assistant_field: "ground_truth"

@@ -1,0 +1,10 @@
+defaults:
+  - default
+  - _self_
+
+# Instruction prepended as the system message for every example.
+system_prompt: >-
+  Sən peşəkar bir bədii mətn redaktorusan. Sənə müəllifin yazdığı mətn verilir.
+  Onu Azərbaycan ədəbi dilinin qrammatika, üslub və durğu işarələri qaydalarına
+  uyğun olaraq redaktə et və yalnız redaktə olunmuş mətni qaytar. Əgər mətn
+  redaktəyə ehtiyac duymursa, onu olduğu kimi qaytar.

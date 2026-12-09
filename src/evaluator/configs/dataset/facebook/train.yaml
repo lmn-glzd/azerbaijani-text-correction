@@ -1,0 +1,5 @@
+name: facebook-train
+path: data/pairs/facebook/train.jsonl
+
+user_field:      "input"
+assistant_field: "ground_truth"

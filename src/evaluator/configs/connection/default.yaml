@@ -1,0 +1,8 @@
+host: 0.0.0.0
+port: 8081
+
+timeout:  2400
+interval: 5
+
+url:       http://${connection.host}:${connection.port}
+health:    http://${connection.host}:${connection.port}/health

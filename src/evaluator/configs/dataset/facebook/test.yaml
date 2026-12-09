@@ -1,0 +1,5 @@
+name: facebook-test
+path: data/pairs/facebook/test.jsonl
+
+user_field:      "input"
+assistant_field: "ground_truth"

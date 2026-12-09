@@ -1,0 +1,5 @@
+name: asr-test
+path: data/pairs/asr/test.jsonl
+
+user_field:      "input"
+assistant_field: "ground_truth"

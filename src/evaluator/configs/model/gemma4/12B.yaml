@@ -1,0 +1,12 @@
+name:                Gemma4-12B
+path:                "google/gemma-4-12B-it"
+chat_template:       null
+enable_thinking:     false
+dtype:               bfloat16
+
+seq_length_for_slot: 2048
+limit:               -1
+temperature:         0.7
+top_p:               1
+top_k:               40
+repeat_penalty:      1.1

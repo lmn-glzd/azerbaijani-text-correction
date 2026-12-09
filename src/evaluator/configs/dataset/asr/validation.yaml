@@ -1,0 +1,5 @@
+name: asr-validation
+path: data/pairs/asr/validation.jsonl
+
+user_field:      "input"
+assistant_field: "ground_truth"

@@ -1,0 +1,10 @@
+# Instruction prepended as the system message for every example.
+system_prompt: >-
+  Transkripti düzəlt:
+
+# Wraps each example's input; {text} is filled with the user_field value.
+user_template: |-
+  Mətn:
+  {text}
+
+  Düzəldilmiş mətn:

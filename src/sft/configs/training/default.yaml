@@ -1,0 +1,28 @@
+num_epochs: 2
+per_device_train_batch_size: 16
+gradient_accumulation_steps: 8
+
+warmup_ratio: 0.1
+learning_rate: 2e-4
+lr_scheduler_type: "cosine"
+max_grad_norm: 1.0
+
+fp16: false
+bf16: true
+
+logging_steps: 0.01   # ~100 train-loss points per run
+eval_steps: 0.1       # 10 evals per run
+save_steps: 0.1       # must match eval_steps so load_best_model_at_end can pick the best checkpoint
+save_strategy: "steps"
+
+metric_for_best_model: "eval_loss"
+load_best_model_at_end: true
+greater_is_better: false
+
+optim: "adamw_8bit"
+weight_decay: 0.01
+packing: false
+dataset_num_proc: 16
+
+# Loss objective: "ce" (standard cross-entropy) or "perplexity"
+loss: "ce"

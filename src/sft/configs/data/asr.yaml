@@ -1,0 +1,8 @@
+train_path: "data/pairs/asr/train.jsonl"
+eval_path:  "data/pairs/asr/validation.jsonl"
+
+# Column names in the pairs JSONL
+user_field:      "input"
+assistant_field: "ground_truth"
+
+only_changed: false

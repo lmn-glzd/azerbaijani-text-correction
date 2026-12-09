@@ -1,0 +1,21 @@
+defaults:
+  - model:     qwen3.5/9B
+  - lora:      m-modal
+  - training:  default
+  - data:      facebook
+  - prompt:    facebook
+  - override hydra/job_logging:    disabled
+  - override hydra/hydra_logging:  disabled
+  - _self_
+
+seed: 42
+
+experiment_name: ???
+hub_push:        false   # the paper runs pushed to the Hub (see README)
+hub_repo:        "${oc.env:HF_NAMESPACE,your-hf-username}/${experiment_name}"
+
+checkpoint_dir: "checkpoints"
+
+wandb:
+  enabled: false
+  project: "azerbaijani-text-correction"

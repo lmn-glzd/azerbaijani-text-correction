@@ -1,0 +1,18 @@
+# Conda environment for evaluation with vLLM (src/evaluator).
+#   conda env create -f envs/eval.yml && conda activate aztc-eval
+#   pip install -e ".[eval]"
+# The paper's zero-shot runs used vLLM 0.24.0 and the fine-tuned runs vLLM 0.28.0
+# (CUDA 12.9 builds); pin the version you need, e.g. pip install "vllm==0.28.0".
+name: aztc-eval
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - gcc_linux-64=13
+  - gxx_linux-64=13
+  - git
+  - cuda-version=12.9
+  - cuda-nvcc
+  - cuda-cudart-dev
+  - libcublas-dev

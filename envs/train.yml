@@ -1,0 +1,18 @@
+# Conda environment for fine-tuning (src/sft).
+#   conda env create -f envs/train.yml && conda activate aztc-train
+#   pip install -r requirements/train-lock.txt && pip install -e ".[train]"
+name: aztc-train
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - gcc_linux-64=13
+  - gxx_linux-64=13
+  - cmake>=3.24
+  - ninja
+  - git
+  - cuda-version=12.9
+  - cuda-nvcc
+  - cuda-cudart-dev
+  - libcublas-dev

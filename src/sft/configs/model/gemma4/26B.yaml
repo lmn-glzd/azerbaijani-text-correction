@@ -1,0 +1,13 @@
+name: "google/gemma-4-26B-A4B-it"
+max_seq_length: 2048
+load_in_4bit: false
+load_in_8bit: false
+
+dtype: "bfloat16"
+attn_implementation: "flash_attention_2"
+use_gradient_checkpointing: "unsloth"
+
+# GPUs to train on: 1 = cuda:0 only, 2 = split layer-wise across both cards
+num_gpus: 2
+
+special_tokens:
